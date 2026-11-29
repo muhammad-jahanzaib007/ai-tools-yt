@@ -1,4 +1,4 @@
-# Instagram Reels analytics (2026-11-22 16:30 UTC)
+# Instagram Reels analytics (2026-11-29 17:01 UTC)
 
 Account IG user 17841415687050517. Last 25 media via Graph API.
 
@@ -6,16 +6,19 @@ avg_watch_time is IG's retention signal (higher = fewer scroll-aways). IG's API 
 
 | Date | Reach | Views | AvgWatch s | Likes | Cmt | Saved | Shares | Title |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-20 | 55 | 75 | 3.2 | 0 | 0 | 0 | 0 | The Real Reason You Mimic People You're Close To |
-| 2026-11-20 | 107 | 132 | 5.0 | 1 | 0 | 0 | 0 | Why Your Brain Sees Faces in Clouds |
-| 2026-11-19 | 31 | 45 | 3.4 | 0 | 0 | 0 | 0 | Why Your Food Tastes Different When You Hold Your Nose |
-| 2026-11-19 | 72 | 101 | 4.7 | 1 | 0 | 0 | 0 | Why Your Body Jerks Awake Right Before You Fall Asleep |
-| 2026-11-18 | 45 | 83 | 3.9 | 0 | 0 | 0 | 0 | The Real Reason You Feel Stronger With Hands On Hips |
-| 2026-11-17 | 122 | 140 | 4.4 | 0 | 0 | 0 | 0 | Why Your Voice Changes When You Talk To Babies Or Pets |
-| 2026-11-17 | 58 | 74 | 3.6 | 1 | 0 | 0 | 0 | Why You See Moving Dots After Staring at Bright Colours |
-| 2026-11-11 | 129 | 177 | 6.0 | 4 | 0 | 0 | 0 | Why You Struggle With Eye Contact More With Strangers |
-| 2026-11-09 | 127 | 162 | 5.4 | 1 | 0 | 0 | 0 | Why You Trust People With Brief Eye Contact |
-| 2026-11-09 | 129 | 172 | 4.9 | 0 | 0 | 0 | 0 | Why You Tense Up Expecting a Loud Noise |
+| 2026-11-26 | 56 | 73 | 2.9 | 1 | 0 | 0 | 0 | Why Do Your Ears Pop When You Fly? |
+| 2026-11-26 | 39 | 56 | 3.6 | 1 | 0 | 0 | 0 | Why Your Hands Shake When You Are Nervous |
+| 2026-11-23 | 56 | 88 | 5.0 | 1 | 0 | 0 | 0 | The Real Reason You Automatically Follow People's Gaze |
+| 2026-11-20 | 64 | 85 | 3.4 | 1 | 0 | 0 | 0 | The Real Reason You Mimic People You're Close To |
+| 2026-11-20 | 119 | 143 | 4.8 | 2 | 0 | 0 | 0 | Why Your Brain Sees Faces in Clouds |
+| 2026-11-19 | 41 | 55 | 3.0 | 1 | 0 | 0 | 0 | Why Your Food Tastes Different When You Hold Your Nose |
+| 2026-11-19 | 89 | 121 | 4.4 | 2 | 0 | 0 | 0 | Why Your Body Jerks Awake Right Before You Fall Asleep |
+| 2026-11-18 | 55 | 92 | 3.7 | 1 | 0 | 0 | 0 | The Real Reason You Feel Stronger With Hands On Hips |
+| 2026-11-17 | 128 | 150 | 4.8 | 0 | 0 | 0 | 0 | Why Your Voice Changes When You Talk To Babies Or Pets |
+| 2026-11-17 | 65 | 84 | 3.6 | 1 | 0 | 0 | 0 | Why You See Moving Dots After Staring at Bright Colours |
+| 2026-11-11 | 133 | 182 | 5.9 | 4 | 0 | 0 | 0 | Why You Struggle With Eye Contact More With Strangers |
+| 2026-11-09 | 129 | 166 | 5.3 | 1 | 0 | 0 | 0 | Why You Trust People With Brief Eye Contact |
+| 2026-11-09 | 130 | 173 | 4.9 | 0 | 0 | 0 | 0 | Why You Tense Up Expecting a Loud Noise |
 | 2026-11-02 | 132 | 177 | 4.7 | 2 | 0 | 0 | 0 | Why You Hear a Different Word Based on Mouth Shape |
 | 2026-11-01 | 124 | 145 | 4.8 | 1 | 0 | 0 | 0 | The Real Reason You Nod When Others Speak |
 | 2026-11-01 | 93 | 129 | 3.9 | 0 | 0 | 0 | 0 | Why You Suddenly Feel Hungry When Others Eat |
@@ -28,14 +31,11 @@ avg_watch_time is IG's retention signal (higher = fewer scroll-aways). IG's API 
 | 2026-10-28 | 131 | 168 | 6.0 | 0 | 0 | 0 | 0 | Why Your Eyes Trick You Into Seeing Movement In Still Images |
 | 2026-10-28 | 131 | 164 | 4.1 | 0 | 0 | 0 | 0 | The Surprising Reason You Lean In During Conversations |
 | 2026-10-27 | 84 | 105 | 5.8 | 0 | 0 | 0 | 0 | Why You Can Instantly Spot a Fake Smile |
-| 2026-10-27 | 128 | 171 | 4.7 | 1 | 0 | 0 | 0 | Why You Feel Uneasy When People Avoid Your Gaze |
-| 2026-10-26 | 128 | 158 | 4.5 | 0 | 0 | 0 | 0 | Why You Agree More With a Light Touch |
-| 2026-10-26 | 125 | 144 | 6.7 | 0 | 0 | 0 | 0 | Why You See Flashes When You Rub Your Eyes |
 
 ## Summary
 - Media: 25
 - Median reach: 127
 - Max reach: 433
 - Median avg watch time: 4.8s
-- Likes (median / max): 0 / 4
+- Likes (median / max): 1 / 4
 
