@@ -1,0 +1,54 @@
+{
+  "slug": "why-you-feel-dizzy",
+  "title": "This Is Why You Feel Dizzy After Spinning",
+  "hook": "Your inner ear contains a tiny spinning liquid.",
+  "narration": [
+    {
+      "text": "Your inner ear contains a tiny spinning liquid.",
+      "broll": "inner ear diagram"
+    },
+    {
+      "text": "This fluid, called endolymph, moves when you spin.",
+      "broll": "spinning liquid close-up"
+    },
+    {
+      "text": "It keeps moving even after you stop turning.",
+      "broll": "person stopping spinning"
+    },
+    {
+      "text": "This continued movement tells your brain you are still spinning.",
+      "broll": "brain activity scan"
+    },
+    {
+      "text": "Your eyes send a different message, creating confusion.",
+      "broll": "eyes looking around"
+    },
+    {
+      "text": "This mismatch between senses causes the dizzy feeling.",
+      "broll": "person feeling dizzy"
+    },
+    {
+      "text": "Try spinning for a few seconds right now and tell us your experience in the comments.",
+      "broll": "person spinning"
+    }
+  ],
+  "description": "Ever wondered why you feel so disoriented after spinning around? It's all thanks to a fascinating process happening inside your ear. Learn about the surprising mechanism behind that dizzy sensation.",
+  "links": [],
+  "tags": [
+    "dizzy",
+    "spinning",
+    "balance",
+    "inner ear",
+    "science explained",
+    "body facts",
+    "human body",
+    "senses",
+    "vestibular system",
+    "brain facts"
+  ],
+  "thumbnail_text": "Why You Get Dizzy",
+  "format": "insight",
+  "topic": "Why your sense of balance is instantly affected if you spin around quickly. Try spinning for a few seconds and then stopping.",
+  "date": "2026-11-30",
+  "hook_type": "bold_claim"
+}
