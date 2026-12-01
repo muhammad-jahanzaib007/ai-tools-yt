@@ -1,4 +1,4 @@
-2026-12-01T11:03:51Z failure (publish run)
+2026-12-01T20:01:30Z failure (publish run)
 --- log tail ---
 Hook style: conflict_tease
 no insight topics available and replenish failed
