@@ -1,0 +1,52 @@
+{
+  "slug": "test-your-blind-spot",
+  "title": "Why You Have a Blind Spot in Your Vision Right Now",
+  "hook": "Your phone just revealed a hole in your vision.",
+  "narration": [
+    {
+      "text": "Your phone just revealed a hole in your vision.",
+      "broll": "person holding smartphone"
+    },
+    {
+      "text": "Close your left eye and stare straight ahead.",
+      "broll": "close up of eye"
+    },
+    {
+      "text": "Move your screen slowly back and forth across your view.",
+      "broll": "hand moving phone"
+    },
+    {
+      "text": "A small part of the image completely vanishes.",
+      "broll": "blank white screen"
+    },
+    {
+      "text": "This happens where your optic nerve meets the retina.",
+      "broll": "anatomical eye diagram"
+    },
+    {
+      "text": "Your brain fills in the missing colours automatically.",
+      "broll": "brush painting canvas"
+    },
+    {
+      "text": "Try this right now and tell me if it worked on you, like this if it surprised you, subscribe for more daily science, and send this to a curious friend.",
+      "broll": "friends sharing smartphone"
+    }
+  ],
+  "description": "Discover why you have a permanent blind spot in your vision. Test it right now using your phone and learn how your brain fills in the gaps.",
+  "links": [],
+  "tags": [
+    "blind spot",
+    "vision test",
+    "optic nerve",
+    "human body",
+    "science facts",
+    "optical illusion",
+    "brain tricks",
+    "visual perception"
+  ],
+  "thumbnail_text": "Find Your Blind Spot",
+  "format": "insight",
+  "topic": "Why you can test your blind spot right now by closing one eye and moving your phone",
+  "date": "2026-12-04",
+  "hook_type": "result_first"
+}
