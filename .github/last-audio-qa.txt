@@ -1,1 +1,1 @@
-mix_rms=0.143 peak=1.05 dur=39s black=none
+mix_rms=0.174 peak=0.96 dur=43s black=none
