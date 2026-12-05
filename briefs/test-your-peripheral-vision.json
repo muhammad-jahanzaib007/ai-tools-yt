@@ -1,0 +1,52 @@
+{
+  "slug": "test-your-peripheral-vision",
+  "title": "Why You Can See Your Hand Moving Without Looking",
+  "hook": "Still missing things moving just out of sight?",
+  "narration": [
+    {
+      "text": "Your peripheral vision can detect movement long before you can see any fine detail.",
+      "broll": "person waving hand"
+    },
+    {
+      "text": "Try looking straight ahead right now and wiggle your fingers beside your head.",
+      "broll": "eyes looking forward"
+    },
+    {
+      "text": "You will notice motion instantly, even though colour and shape vanish at the edge.",
+      "broll": "blurry peripheral motion"
+    },
+    {
+      "text": "This happens because motion sensing cells are packed densely around the outer retina.",
+      "broll": "human eye close up"
+    },
+    {
+      "text": "Our ancestors relied on this fast warning system to spot predators in the grass.",
+      "broll": "tall green grass"
+    },
+    {
+      "text": "It means your brain trades sharp focus for a wide radar screen.",
+      "broll": "radar screen flashing"
+    },
+    {
+      "text": "Try it right now and tell me if it worked on you, like this if it surprised you, subscribe for more daily science, and send this to someone who needs to test their vision.",
+      "broll": "hands typing phone"
+    }
+  ],
+  "description": "Discover why your eyes are so good at detecting movement at the very edge of your vision. Test it yourself and learn how our brains evolved to spot danger.",
+  "links": [],
+  "tags": [
+    "peripheral vision",
+    "eye anatomy",
+    "vision test",
+    "science facts",
+    "how the brain works",
+    "optical illusions",
+    "human body",
+    "biology facts"
+  ],
+  "thumbnail_text": "See Motion Without Looking",
+  "format": "insight",
+  "topic": "Why you can test your peripheral vision right now by waving your hand beside your head",
+  "date": "2026-12-05",
+  "hook_type": "pain_point"
+}
