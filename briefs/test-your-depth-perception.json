@@ -1,0 +1,53 @@
+{
+  "slug": "test-your-depth-perception",
+  "title": "Why You Fail At Touching Two Pen Tips Together",
+  "hook": "Your brain relies on two separate eyes to see depth.",
+  "narration": [
+    {
+      "text": "Your brain relies on two separate eyes to see depth.",
+      "broll": "person holding two pens"
+    },
+    {
+      "text": "Hold two pens at arm length right now and try this.",
+      "broll": "hands holding pens"
+    },
+    {
+      "text": "Close one eye and try to touch the tips together.",
+      "broll": "closing one eye"
+    },
+    {
+      "text": "You will likely miss because your depth perception drops.",
+      "broll": "missing pen tips"
+    },
+    {
+      "text": "Each eye sees a slightly different angle of the world.",
+      "broll": "eyes looking closely"
+    },
+    {
+      "text": "Your visual cortex combines these angles to calculate exact distances.",
+      "broll": "brain scan graphic"
+    },
+    {
+      "text": "Take this test right now and tell me in the comments if you missed, like this if it surprised you, subscribe for more daily brain facts, and send this to a friend who needs to try it.",
+      "broll": "person typing comment"
+    }
+  ],
+  "description": "Test your own depth perception right now using two pens. Discover how your brain combines two different visual angles to judge distance.",
+  "links": [],
+  "tags": [
+    "depth perception",
+    "brain facts",
+    "optical illusion",
+    "vision test",
+    "science experiment",
+    "how your eyes work",
+    "visual cortex",
+    "body facts",
+    "psychology tricks"
+  ],
+  "thumbnail_text": "Test Your Depth Perception",
+  "format": "insight",
+  "topic": "Why you can test your depth perception right now by holding two pens at arm length and trying to touch the tips",
+  "date": "2026-12-09",
+  "hook_type": "bold_claim"
+}
