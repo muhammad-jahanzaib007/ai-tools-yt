@@ -1,1 +1,1 @@
-no audio found
+mix_rms=0.176 peak=0.91 dur=43s black=none
