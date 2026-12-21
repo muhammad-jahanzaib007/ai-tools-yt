@@ -1,4 +1,4 @@
-2026-12-21T11:04:25Z failure (publish run)
+2026-12-21T20:02:08Z failure (publish run)
 --- log tail ---
 Hook style: bold_claim
 no insight topics available and replenish failed
