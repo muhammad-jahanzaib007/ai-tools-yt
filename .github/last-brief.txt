@@ -1,20 +1,4 @@
-2026-12-17T11:03:14Z failure (publish run)
+2026-12-21T11:02:00Z failure (publish run)
 --- log tail ---
-tomation/generate_brief.py", line 172, in chat_json
-    content = _raw_completion(user, max_tokens)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ai-tools-yt/ai-tools-yt/automation/generate_brief.py", line 110, in _raw_completion
-    msg = client.messages.create(
-          ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/anthropic/resources/messages/messages.py", line 1050, in create
-    return self._post(
-           ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/anthropic/_base_client.py", line 1536, in post
-    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/anthropic/_base_client.py", line 1195, in request
-    raise self._make_status_error_from_response(response) from None
-anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Ci7Bk1wiYiZFhcPaHRcek'}
+Hook style: bold_claim
+no insight topics available and replenish failed
