@@ -1,4 +1,4 @@
-2026-12-26T20:01:36Z failure (publish run)
+2026-12-26T20:04:04Z failure (publish run)
 --- log tail ---
 Hook style: pain_point
 no insight topics available and replenish failed
