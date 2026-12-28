@@ -1063,3 +1063,14 @@ commit, so the other sessions know who did what.
   Every video published since 08-06, including today's, still ships all three
   defects. Voice and hook damage the same first three seconds; fix both or the
   next read is muddy.
+- 2026-12-28, laptop Claude Code session (direct commit to main): NO VIDEOS
+  SINCE 2026-12-23, root cause fixed. Not tokens: YouTube token-check and the
+  Instagram API both verified working. insight_queue starved from 8 to 0 because
+  the refill prompt ENDED on the 248-item published list, and Gemini copied its
+  tail back verbatim, so the near-duplicate filter correctly rejected all 12.
+  Fix: instruction now follows the list, random subject areas per round, up to 3
+  rounds with rejected ideas fed back, per-round logging, and a failed top-up no
+  longer kills a run that already has its brief. Live Gemini, no publish: old
+  prompt kept 0/12, new kept 48/48 over 4 trials. tests.yml was red since
+  September on missing numpy/google packages, now installed.
+  STILL OPEN: Anthropic credit is exhausted, so Gemini is the only brief provider.

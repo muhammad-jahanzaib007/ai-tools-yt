@@ -775,6 +775,11 @@ _TOPIC_STOP = {
     "when", "what", "how", "explaining", "known", "called", "effect", "sometimes",
     "often", "tend", "might", "can", "feel", "felt", "have", "been", "after",
     "their", "them", "more", "than", "into", "some", "even", "just", "does",
+    # House phrasing the prompt itself asks for ("people", "test it right now",
+    # "spot it in a conversation"). Counted as content, it made unrelated ideas
+    # look alike as the published list grew.
+    "people", "someone", "test", "try", "spot", "right", "now", "are", "they",
+    "not", "for", "without", "noticing", "automatically",
 }
 
 
@@ -782,6 +787,20 @@ def _topic_key(text):
     """Content words of a topic idea, for near-duplicate detection."""
     return {w for w in re.findall(r"[a-z]{3,}", (text or "").lower())
             if w not in _TOPIC_STOP}
+
+
+def topic_similarity(candidate, existing):
+    """Highest Jaccard overlap between `candidate` and any existing idea.
+    1.0 when the candidate has no content words at all."""
+    k = _topic_key(candidate)
+    if not k:
+        return 1.0
+    best = 0.0
+    for e in existing:
+        ke = _topic_key(e)
+        if ke:
+            best = max(best, len(k & ke) / len(k | ke))
+    return best
 
 
 def is_near_duplicate(candidate, existing, threshold=0.30):
@@ -799,66 +818,118 @@ def is_near_duplicate(candidate, existing, threshold=0.30):
     0.80) while leaving genuinely different ideas that share a domain word
     (0.27 and below) alone.
     """
-    k = _topic_key(candidate)
-    if not k:
-        return True
-    for e in existing:
-        ke = _topic_key(e)
-        if not ke:
-            continue
-        if len(k & ke) / len(k | ke) >= threshold:
-            return True
-    return False
+    return topic_similarity(candidate, existing) >= threshold
+
+
+# Each refill round is pointed at a random handful of these, so the model has
+# somewhere new to go instead of echoing the published list.
+INSIGHT_AREAS = [
+    "touch and skin illusions", "hearing and sound", "taste and smell",
+    "balance and movement", "involuntary reflexes", "how time feels",
+    "crowds and queues", "talking to strangers", "couples and attraction",
+    "siblings and family", "meetings and workplaces", "laughing and crying",
+    "recognising faces and voices", "falling asleep and waking up",
+    "hunger and thirst", "feeling hot or cold", "shopping and prices",
+    "music and rhythm", "finding your way around", "hands and grip",
+    "breathing and heartbeat", "sharing, gifts and favours",
+    "gossip and secrets", "sport and competition", "colour and light",
+]
+REFILL_ROUNDS = 3
+# Only used when the queue would otherwise be EMPTY: a loosely related idea
+# beats a dead slot, a rewrite of a published video does not.
+LAST_RESORT_SIMILARITY = 0.45
 
 
 def replenish_insights(topics, want=12):
-    try:
-        used = topics.get("insight_published", []) + topics.get("insight_queue", [])
-        user = (
-            f"Suggest {want} distinct, specific video ideas for a faceless YouTube Shorts channel "
-            "that explains genuine psychology/neuroscience/body-mechanism insights - real "
-            "'why does this happen' explanations, not isolated trivia. Each idea must name the "
-            "SPECIFIC phenomenon or mechanism, never a vague 'psychology facts' catch-all, and "
-            "must have a real explainable cause rather than being pure trivia. Do NOT suggest "
-            "medical, therapy, or mental-health-treatment advice - stick to how the healthy "
-            "mind/body works.\n"
-            # 2026-09-27: topic selection is now driven by measured performance, not by
-            # covering the field evenly. Across 25 videos of identical format, length and
-            # voice, views ranged 66 to 952 and two traits separate the top from the bottom.
-            "SELECT HARD FOR THESE TWO TRAITS. They are measured, not assumed:\n"
-            "  A. ABOUT OTHER PEOPLE (aim for at least half the list). Ideas that explain "
-            "someone else's behaviour, or what the viewer unconsciously signals to others, "
-            "massively outperform ideas about private internal experience. The two best "
-            "performing videos on this channel were about copying people you admire (952 "
-            "views) and what your pupils reveal when you find someone interesting (670), "
-            "against 66 to 92 views for internal-only topics like filtering one voice in a "
-            "crowd or a word stuck on the tip of your tongue. People share what explains "
-            "the people around them.\n"
-            "  B. TESTABLE WHILE WATCHING (aim for at least a third). If the viewer can try "
-            "the effect on themselves in the next ten seconds, say so. The single highest "
-            "retention video on the channel, 86 percent, is one where the viewer can hear a "
-            "different word by watching a mouth move. Prefer illusions, reflexes, "
-            "after-effects and body responses the viewer can trigger on the spot over "
-            "concepts that can only be described.\n"
-            "AVOID textbook-named effects as the subject line (the cocktail-party effect, "
-            "mere exposure, effort justification). Those were the bottom of the table: a "
-            "title that has to teach the concept before the viewer can care loses them "
-            "first. Describe the experience, not the academic name for it.\n"
-            + _trend_lines()
-            + "Avoid overlapping these existing ideas:\n- " + "\n- ".join(used or ["(none)"])
-            + '\nReturn a single JSON object: {"topics": ["idea 1", ...]}. No em dashes.'
-        )
-        data = chat_json(user, max_tokens=1200)
-        existing = list(used)
-        for t in data.get("topics", []):
+    """Top up insight_queue. Never raises: the caller decides whether an empty
+    queue is fatal, so a failed top-up cannot kill a run that already has its
+    brief. Every round logs what came back, because the 2026-12-21..27 outage
+    was undiagnosable from a log that only said "replenish failed"."""
+    queue = topics.setdefault("insight_queue", [])
+    existing = topics.get("insight_published", []) + queue
+    rejected = []
+    added = 0
+    for rnd in range(1, REFILL_ROUNDS + 1):
+        areas = random.sample(INSIGHT_AREAS, 6)
+        try:
+            data = chat_json(_insight_ideas_prompt(existing, rejected, areas, want),
+                             max_tokens=2000)
+            ideas = data.get("topics") if isinstance(data, dict) else None
+            ideas = ideas if isinstance(ideas, list) else []
+        except (Exception, SystemExit) as e:
+            print(f"insight replenish round {rnd} failed: {e}", file=sys.stderr)
+            continue
+        kept = 0
+        for t in ideas:
             t = strip_em(str(t)).strip()
-            if t and not is_near_duplicate(t, existing):
-                topics.setdefault("insight_queue", []).append(t)
-                existing.append(t)
-    except SystemExit:
-        raise
-    except Exception as e:
-        print(f"insight replenish skipped: {e}", file=sys.stderr)
+            if not t:
+                continue
+            if is_near_duplicate(t, existing):
+                rejected.append(t)
+                continue
+            queue.append(t)
+            existing.append(t)
+            kept += 1
+        added += kept
+        print(f"insight replenish round {rnd}: {len(ideas)} returned, {kept} kept")
+        if added >= want // 2:
+            break
+    if not queue and rejected:
+        best = min(rejected, key=lambda t: topic_similarity(t, existing))
+        score = topic_similarity(best, existing)
+        if score < LAST_RESORT_SIMILARITY:
+            print(f"insight replenish: last resort ({score:.2f}): {best}")
+            queue.append(best)
+    if not added:
+        print(f"insight replenish added nothing; rejected: {rejected[:5]}",
+              file=sys.stderr)
+
+
+def _insight_ideas_prompt(used, rejected, areas, want):
+    return (
+        f"Suggest {want} distinct, specific video ideas for a faceless YouTube Shorts channel "
+        "that explains genuine psychology/neuroscience/body-mechanism insights - real "
+        "'why does this happen' explanations, not isolated trivia. Each idea must name the "
+        "SPECIFIC phenomenon or mechanism, never a vague 'psychology facts' catch-all, and "
+        "must have a real explainable cause rather than being pure trivia. Do NOT suggest "
+        "medical, therapy, or mental-health-treatment advice - stick to how the healthy "
+        "mind/body works.\n"
+        # 2026-09-27: topic selection is now driven by measured performance, not by
+        # covering the field evenly. Across 25 videos of identical format, length and
+        # voice, views ranged 66 to 952 and two traits separate the top from the bottom.
+        "SELECT HARD FOR THESE TWO TRAITS. They are measured, not assumed:\n"
+        "  A. ABOUT OTHER PEOPLE (aim for at least half the list). Ideas that explain "
+        "someone else's behaviour, or what the viewer unconsciously signals to others, "
+        "massively outperform ideas about private internal experience. The two best "
+        "performing videos on this channel were about copying people you admire (952 "
+        "views) and what your pupils reveal when you find someone interesting (670), "
+        "against 66 to 92 views for internal-only topics like filtering one voice in a "
+        "crowd or a word stuck on the tip of your tongue. People share what explains "
+        "the people around them.\n"
+        "  B. TESTABLE WHILE WATCHING (aim for at least a third). If the viewer can try "
+        "the effect on themselves in the next ten seconds, say so. The single highest "
+        "retention video on the channel, 86 percent, is one where the viewer can hear a "
+        "different word by watching a mouth move. Prefer illusions, reflexes, "
+        "after-effects and body responses the viewer can trigger on the spot over "
+        "concepts that can only be described.\n"
+        "AVOID textbook-named effects as the subject line (the cocktail-party effect, "
+        "mere exposure, effort justification). Those were the bottom of the table: a "
+        "title that has to teach the concept before the viewer can care loses them "
+        "first. Describe the experience, not the academic name for it.\n"
+        "Only use effects that are well established. Do not claim that one gesture reliably "
+        "reveals what a person is thinking.\n"
+        + _trend_lines()
+        + "ALREADY PUBLISHED, never repeat or reword any of these:\n- "
+        + "\n- ".join(used or ["(none)"])
+        + ("\nThese were just rejected as repeats, go somewhere different:\n- "
+           + "\n- ".join(rejected[-12:]) if rejected else "")
+        # The instruction has to come AFTER the list. With 248 published ideas and
+        # the list last, Gemini copied the tail of it back verbatim, so every idea
+        # was a true duplicate and the queue starved (2026-12-21..27).
+        + f"\n\nEnd of the published list. Now write {want} NEW ideas that are not on it, "
+        "about two from each of these areas: " + "; ".join(areas) + "."
+        + '\nReturn a single JSON object: {"topics": ["idea 1", ...]}. No em dashes.'
+    )
 
 
 def _trend_lines(limit=12):

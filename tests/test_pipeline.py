@@ -463,9 +463,8 @@ def test_insight_bullets_require_structure_not_just_a_fact():
 
 
 def test_replenish_insights_avoids_medical_advice_framing():
-    import inspect
-    src = inspect.getsource(gb.replenish_insights)
-    assert "mental-health-treatment advice" in src or "medical" in src.lower()
+    prompt = gb._insight_ideas_prompt([], [], ["music and rhythm"], 12)
+    assert "Do NOT suggest medical, therapy, or mental-health-treatment advice" in prompt
 
 
 def test_insight_brief_tagged_so_render_skips_the_fallback_marker():
@@ -837,3 +836,64 @@ def test_short_coverage_take_loses_to_a_complete_one():
 
 def test_full_coverage_is_not_penalised():
     assert rv._take_score(ps=3.0, wer=0.1, coverage=0.99) == rv._take_score(ps=3.0, wer=0.1)
+
+
+# --- topic refill (2026-12-21..27 outage: queue starved, nothing published) ---
+
+def _refill_topics():
+    return {"insight_queue": [], "insight_published": [
+        "why you can't tickle yourself",
+        "Why people cross their arms when they feel defensive",
+    ]}
+
+
+def test_house_phrasing_does_not_count_as_overlap():
+    assert not gb.is_near_duplicate(
+        "Why people copy your accent, and how to test it right now",
+        ["Why people yawn together, and how to test it right now"])
+
+
+def test_refill_retries_when_first_round_is_all_repeats(monkeypatch):
+    replies = [{"topics": ["Why you cannot tickle yourself"]},
+               {"topics": [f"Why {w}" for w in
+                           ("hiccups", "blushing", "goosebumps", "shivering",
+                            "sneezing", "stretching")]}]
+    prompts = []
+    monkeypatch.setattr(gb, "chat_json",
+                        lambda p, max_tokens=0: prompts.append(p) or replies[len(prompts) - 1])
+    t = _refill_topics()
+    gb.replenish_insights(t)
+    assert len(t["insight_queue"]) == 6
+    assert len(prompts) == 2
+    assert "Why you cannot tickle yourself" in prompts[1]
+
+
+def test_refill_failure_never_raises(monkeypatch):
+    def dead(*a, **k):
+        raise SystemExit("all providers down")
+    monkeypatch.setattr(gb, "chat_json", dead)
+    t = _refill_topics()
+    gb.replenish_insights(t)
+    assert t["insight_queue"] == []
+
+
+def test_refill_survives_malformed_replies(monkeypatch):
+    replies = iter([["not a dict"], {"topics": None}, {"topics": []}])
+    monkeypatch.setattr(gb, "chat_json", lambda *a, **k: next(replies))
+    t = _refill_topics()
+    gb.replenish_insights(t)
+    assert t["insight_queue"] == []
+
+
+def test_refill_never_requeues_a_published_topic(monkeypatch):
+    monkeypatch.setattr(gb, "chat_json",
+                        lambda *a, **k: {"topics": ["why you can't tickle yourself"]})
+    t = _refill_topics()
+    gb.replenish_insights(t)
+    assert t["insight_queue"] == []
+
+
+def test_refill_instruction_comes_after_the_published_list():
+    """Ending the prompt on the list made the model copy the list back."""
+    p = gb._insight_ideas_prompt(["OLD IDEA"], [], ["music and rhythm"], 12)
+    assert p.index("OLD IDEA") < p.index("NEW ideas") < p.index("music and rhythm")

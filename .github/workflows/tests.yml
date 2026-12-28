@@ -29,6 +29,8 @@ jobs:
 
       # Only what the tested modules import at module level; the heavy audio
       # stack is imported lazily inside functions and isn't exercised here.
-      - run: pip install pytest==9.1.1 requests==2.34.2
+      # numpy and the google packages ARE module-level imports (audio_qa,
+      # upload_video); leaving them out kept this workflow red from September.
+      - run: pip install pytest==9.1.1 requests==2.34.2 numpy google-api-python-client==2.198.0 google-auth==2.55.1
 
       - run: python -m pytest tests -q
