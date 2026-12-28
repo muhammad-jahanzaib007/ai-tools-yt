@@ -31,14 +31,15 @@ OUT = ROOT / "automation" / "trends.json"
 KEY = os.environ.get("YT_API_KEY")
 API = "https://www.googleapis.com/youtube/v3"
 
+# Mind/body niche. Until 2026-12-28 these were still the retired AI-tools
+# queries, so the psychology topic prompt was being fed ChatGPT memes.
 QUERIES = [
-    "AI tools comparison",
-    "ChatGPT vs",
-    "AI writer vs",
-    "AI voice generator comparison",
-    "AI video editor vs",
-    "best AI tool 2026",
-    "I tested AI",
+    "psychology facts shorts",
+    "body language psychology",
+    "why does your body do this",
+    "optical illusion explained shorts",
+    "how your brain tricks you",
+    "human behaviour explained",
 ]
 
 
