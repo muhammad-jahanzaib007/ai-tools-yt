@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { SubscribeCard } from "./SubscribeCard";
 import { loadFont } from "@remotion/google-fonts/Anton";
 
 const { fontFamily } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
@@ -11,7 +12,7 @@ export type TrueSizeProps = {
   hook: string[]; // one or two lines; the last is accented
 };
 
-export const TRUE_SIZE_FRAMES = 390;
+export const TRUE_SIZE_FRAMES = 465;
 const DROP_FROM = 48;
 const DROP_TO = 285;
 const PALETTE = ["#ff5d5d", "#ffb52e", "#ffe45e", "#4fe08a", "#36c5f0", "#6f7bff", "#d56bff"];
@@ -27,7 +28,7 @@ export const TrueSize: React.FC<TrueSizeProps> = ({ a, b, ratio, step, seeds, ce
   const oy = 890 - ((b.box[1] + b.box[3]) / 2) * s;
   // Drops accelerate: slow enough to read the first few, then a rush.
   const at = (i: number) =>
-    DROP_FROM + (DROP_TO - DROP_FROM) * Easing.out(Easing.quad)(n > 1 ? i / (n - 1) : 0);
+    DROP_FROM + (DROP_TO - DROP_FROM) * Easing.in(Easing.quad)(n > 1 ? i / (n - 1) : 0);
   const landed = seeds.filter((_, i) => f >= at(i) + 14).length;
   const done = f >= at(n - 1) + 14;
   const count = done ? ratio.toFixed(1) : String(Math.min(landed, Math.floor(ratio)));
@@ -71,6 +72,7 @@ export const TrueSize: React.FC<TrueSizeProps> = ({ a, b, ratio, step, seeds, ce
       <div style={{ position: "absolute", top: 1330, left: 70, color: "#fff", fontSize: 150 + 40 * (done ? pop : 0), lineHeight: 1 }}>{count}</div>
       <div style={{ position: "absolute", top: 1530, left: 74, color: "#a9c6d6", fontSize: 38 }}>by land area</div>
       <div style={{ position: "absolute", top: 1400, right: 70, width: 290, textAlign: "right", color: "#fff", fontSize: 48, textTransform: "uppercase" }}>{a.name}</div>
+      <SubscribeCard from={368} top={1150} fontFamily={fontFamily} />
     </AbsoluteFill>
   );
 };

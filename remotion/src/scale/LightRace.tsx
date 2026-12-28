@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { SubscribeCard } from "./SubscribeCard";
 import { loadFont } from "@remotion/google-fonts/Anton";
 
 const { fontFamily } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
@@ -11,7 +12,7 @@ const MOON_D = 3474.8;
 const DIST = 384400; // mean centre-to-centre distance
 const TRIP_S = (DIST - EARTH_D / 2 - MOON_D / 2) / KM_PER_LS;
 const FPS = 30;
-export const LIGHT_RACE_FRAMES = 390;
+export const LIGHT_RACE_FRAMES = 465;
 
 const EARTH_Y = 1500;
 const MOON_Y = 430;
@@ -34,7 +35,7 @@ export const LightRace: React.FC = () => {
   const line =
     f < LAUNCH ? "This is light speed" :
     leg < 2 ? "In real time" :
-    leg < 5 ? "Fastest thing there is" : "Mars? 3 minutes at its closest";
+    leg < 5 ? "Fastest thing there is" : "Mars? 3 minutes away";
   const hit = since > 0 ? interpolate(inLeg, [0, 0.35], [1, 0], { extrapolateRight: "clamp" }) : 0;
   return (
     <AbsoluteFill style={{ background: "#03050c", fontFamily, color: "#fff" }}>
@@ -60,6 +61,7 @@ export const LightRace: React.FC = () => {
       <div style={{ position: "absolute", top: 930, left: 90, fontSize: 120, fontVariantNumeric: "tabular-nums" }}>{secs.toFixed(2)}s</div>
       <div style={{ position: "absolute", top: 1085, left: 94, fontSize: 40, color: "#93a4c4" }}>{Math.max(0, leg)} trips</div>
       <div style={{ position: "absolute", top: 960, right: 80, width: 300, textAlign: "right", fontSize: 38, color: "#93a4c4" }}>sizes and distance to scale</div>
+      <SubscribeCard from={368} top={1180} fontFamily={fontFamily} />
     </AbsoluteFill>
   );
 };
