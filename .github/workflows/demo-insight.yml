@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
+      fail-fast: false
       matrix:
         include:
           - {comp: TrueSize, file: uk-australia, say: "How many United Kingdoms fit inside Australia? Take a guess. Ten? Twenty? Keep counting. Almost thirty two."}
@@ -16,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts==7.2.8
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts==7.4.2
       - run: npm ci --prefix remotion
       - run: cd remotion && npx remotion render src/index.ts ${{ matrix.comp }} ../v.mp4 --log=error
       - run: |
