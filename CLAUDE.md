@@ -1074,3 +1074,13 @@ commit, so the other sessions know who did what.
   prompt kept 0/12, new kept 48/48 over 4 trials. tests.yml was red since
   September on missing numpy/google packages, now installed.
   STILL OPEN: Anthropic credit is exhausted, so Gemini is the only brief provider.
+- 2026-12-28 (later), laptop Claude Code session: NICHE EVIDENCE. Live Data API
+  scan, Shorts <=60s, 7 to 45 days old, channels under 10k subs, 36 to 80 per
+  niche. Median views: space 20,288; maps 19,083; physics sim 17,944; optical
+  illusion 6,909; psychology/body language 1,397. Search ranking favours videos
+  that already did well, so read it as relative, not as a forecast. Our own
+  median is 122. Prototype "scale" format (true-size maps, real-time light) is
+  on branch feat/scale-format, PREVIEW ONLY, not wired to publish until the
+  owner has watched it. Also fixed: edge-tts 7.2.8 was 403ing (backup voice
+  dead), now 7.4.2; trend_research.py was still searching and filtering for AI.
+  YPP from 2027-02-01: new Shorts applicants need 20M qualified views/90 days.
