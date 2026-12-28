@@ -1,83 +1,27 @@
 name: Demo insight videos (preview only, no publish)
-
-# One-off: render N real "insight" format videos for the owner to watch
-# before this format goes live. Script via Claude (ANTHROPIC_API_KEY); voice
-# via free edge-tts (VOICE_PROVIDER=edge) so this preview spends ZERO Gemini
-# quota. No upload, no crosspost, no push - artifacts only. Delete once the
-# format is approved and shipping for real.
 on:
   workflow_dispatch:
-    inputs:
-      count:
-        description: "How many demo videos to render"
-        default: "3"
-      media:
-        description: "Keyword-card media: video (new look) or photo (current production look)"
-        default: "video"
-        type: choice
-        options: ["video", "photo"]
-
-# GitHub Models (the old free script fallback) is being retired (410 brownout
-# 2026-07-23), so briefs use Claude here instead. contents:read is for checkout.
 permissions:
   contents: read
-
 jobs:
   demo:
     runs-on: ubuntu-latest
-    # Each insight render is ~10 min on CI (edge-tts + Whisper word-alignment +
-    # ~1200-frame Remotion render), so 3 demos need well over the old 25 min.
-    timeout-minutes: 50
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        include:
+          - {comp: TrueSize, file: uk-australia, say: "How many United Kingdoms fit inside Australia? Take a guess. Ten? Twenty? Keep counting. Almost thirty two."}
+          - {comp: LightRace, file: light-speed, say: "This is the speed of light, in real time. Earth to the Moon takes one point three seconds. Nothing in the universe is faster. And Mars? Three minutes, at its closest."}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
       - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-
-      - name: Install Remotion deps (insight graphics)
-        run: npm ci --prefix remotion
-
-      - name: Install Python deps
-        run: pip install -r requirements.txt
-
-      - name: Render N insight demos (edge-tts, no Gemini quota)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          # Previews show the NEW look (moving Pexels clips in the keyword
-          # cards). Production stays on stills until the owner approves it;
-          # see INSIGHT_MEDIA in automation/render_video.py.
-          INSIGHT_MEDIA: ${{ inputs.media || 'video' }}
-          # Previews also show the subscribe end card; production stays off
-          # until approved (INSIGHT_ENDCARD in automation/render_video.py).
-          INSIGHT_ENDCARD: "1"
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5' }}
-          VOICE_PROVIDER: edge
-          FORMAT: insight
-        run: |
-          set -e
-          n="${{ inputs.count || '3' }}"
-          mkdir -p demo_output
-          for i in $(seq 1 "$n"); do
-            echo "=== demo $i/$n ==="
-            python automation/generate_brief.py
-            python automation/render_video.py
-            slug=$(cat automation/latest.txt)
-            cp "output/${slug}.mp4" "demo_output/${i}_${slug}.mp4"
-          done
-          ls -la demo_output
-
+        with: {node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts==7.2.8
+      - run: npm ci --prefix remotion
+      - run: cd remotion && npx remotion render src/index.ts ${{ matrix.comp }} ../v.mp4 --log=error
+      - run: |
+          edge-tts --voice en-GB-RyanNeural --text "${{ matrix.say }}" --write-media n.mp3
+          m=$(ls assets/music/*.mp3 | grep -i nebula | head -1)
+          ffmpeg -v error -i v.mp4 -i n.mp3 -stream_loop -1 -i "$m" -filter_complex "[1:a]adelay=200|200,apad[n];[2:a]volume=0.12[m];[n][m]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]" -map 0:v -map "[a]" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -ar 44100 -t 13 ${{ matrix.file }}.mp4
       - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: insight-demos
-          path: demo_output/*.mp4
-          retention-days: 3
-          if-no-files-found: ignore
+        with: {name: "${{ matrix.file }}", path: "${{ matrix.file }}.mp4", retention-days: 7}

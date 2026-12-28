@@ -8,6 +8,9 @@ import { RankingProps, RankingVideo, totalRankingFrames } from "./ranking/Rankin
 import { Thumb, ThumbProps } from "./thumb/Thumb";
 import { InsightVideo } from "./insight/InsightVideo";
 import { InsightProps } from "./insight/types";
+import { TrueSize, TRUE_SIZE_FRAMES } from "./scale/TrueSize";
+import { LightRace, LIGHT_RACE_FRAMES } from "./scale/LightRace";
+import ukAustralia from "./scale/data/uk-australia.json";
 import { ChannelBanner } from "./banner/ChannelBanner";
 
 const sampleBattle: BattleProps = {
@@ -200,6 +203,9 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={sampleInsight}
         calculateMetadata={insightMetadata}
       />
+      <Composition id="TrueSize" component={TrueSize} durationInFrames={TRUE_SIZE_FRAMES} fps={FPS} width={1080} height={1920}
+        defaultProps={{ ...ukAustralia, hook: ["How many UKs fit", "inside Australia?"] }} />
+      <Composition id="LightRace" component={LightRace} durationInFrames={LIGHT_RACE_FRAMES} fps={FPS} width={1080} height={1920} />
       <Composition
         id="Thumb"
         component={Thumb}
