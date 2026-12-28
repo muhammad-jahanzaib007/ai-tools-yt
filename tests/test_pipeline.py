@@ -897,3 +897,10 @@ def test_refill_instruction_comes_after_the_published_list():
     """Ending the prompt on the list made the model copy the list back."""
     p = gb._insight_ideas_prompt(["OLD IDEA"], [], ["music and rhythm"], 12)
     assert p.index("OLD IDEA") < p.index("NEW ideas") < p.index("music and rhythm")
+
+
+def test_insight_never_uses_the_sports_commentator_voice(monkeypatch):
+    monkeypatch.setattr(rv, "GEMINI_VOICE", "Puck")
+    rv.select_gemini_voice("any-slug", "insight")
+    assert rv._gem_voice == rv.INSIGHT_VOICE[0]
+    assert "sports" not in rv._gem_style
