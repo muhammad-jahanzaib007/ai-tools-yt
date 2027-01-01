@@ -10,6 +10,7 @@ import { InsightVideo } from "./insight/InsightVideo";
 import { InsightProps } from "./insight/types";
 import { TrueSize, TRUE_SIZE_FRAMES } from "./scale/TrueSize";
 import { LightRace, LIGHT_RACE_FRAMES } from "./scale/LightRace";
+import { Story, StoryProps, sampleStory } from "./scale/Story";
 import ukAustralia from "./scale/data/uk-australia.json";
 import { ChannelBanner } from "./banner/ChannelBanner";
 
@@ -203,6 +204,8 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={sampleInsight}
         calculateMetadata={insightMetadata}
       />
+      <Composition id="Story" component={Story} durationInFrames={300} fps={FPS} width={1080} height={1920} defaultProps={sampleStory}
+        calculateMetadata={({ props }: { props: StoryProps }) => ({ durationInFrames: props.frames })} />
       <Composition id="TrueSize" component={TrueSize} durationInFrames={TRUE_SIZE_FRAMES} fps={FPS} width={1080} height={1920}
         defaultProps={{ ...ukAustralia, hook: ["How many UKs fit", "inside Australia?"] }} />
       <Composition id="LightRace" component={LightRace} durationInFrames={LIGHT_RACE_FRAMES} fps={FPS} width={1080} height={1920} />

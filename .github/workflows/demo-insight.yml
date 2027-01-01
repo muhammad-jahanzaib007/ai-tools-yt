@@ -6,31 +6,23 @@ permissions:
 jobs:
   demo:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        engine: [kokoro, chatterbox, none]
+        story: [uk-sizes, light-speed]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - uses: actions/setup-node@v4
         with: {node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q soundfile numpy
-      - if: matrix.engine == 'kokoro'
-        run: |
-          pip install -q kokoro-onnx
-          b=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-          curl -fsSLO $b/kokoro-v1.0.onnx && curl -fsSLO $b/voices-v1.0.bin
-      - if: matrix.engine == 'chatterbox'
-        run: pip install -q chatterbox-tts
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q chatterbox-tts soundfile faster-whisper==1.2.1
       - run: npm ci --prefix remotion
       - run: |
           m=$(ls assets/music/*.mp3 | grep -i nebula | head -1)
-          for c in TrueSize LightRace; do
-            (cd remotion && npx remotion render src/index.ts $c ../$c.mp4 --log=error)
-            python automation/scale_audio.py $c ${{ matrix.engine }} $c.mp4 "$m" "$c-${{ matrix.engine }}.mp4"
-          done
+          python automation/scale_story.py scale_stories/${{ matrix.story }}.json "$m" ${{ matrix.story }}-long.mp4
+      - name: Transcribe the voice to catch skipped or garbled words
+        run: python -c "from faster_whisper import WhisperModel as W; print('HEARD', ' '.join(s.text.strip() for s in W('small.en',compute_type='int8').transcribe('mix.wav')[0]))"
       - uses: actions/upload-artifact@v4
-        with: {name: "${{ matrix.engine }}", path: "*-${{ matrix.engine }}.mp4", retention-days: 7}
+        with: {name: "${{ matrix.story }}", path: "${{ matrix.story }}-long.mp4", retention-days: 7}
