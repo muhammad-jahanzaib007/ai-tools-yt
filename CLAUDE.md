@@ -1084,3 +1084,7 @@ commit, so the other sessions know who did what.
   owner has watched it. Also fixed: edge-tts 7.2.8 was 403ing (backup voice
   dead), now 7.4.2; trend_research.py was still searching and filtering for AI.
   YPP from 2027-02-01: new Shorts applicants need 20M qualified views/90 days.
+- 2027-01-02, laptop Claude Code session: unpinned `av` jumped to 19.2.0 on
+  2027-01-01 and broke faster-whisper decoding, so Gemini and edge were both
+  rejected and both videos that day used paid ElevenLabs. Pinned av==18.1.1 and
+  removed the ElevenLabs key from publish.yml.

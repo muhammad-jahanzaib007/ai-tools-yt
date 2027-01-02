@@ -12,5 +12,8 @@ google-auth-httplib2==0.4.0
 librosa==0.11.0
 soundfile==0.14.0
 faster-whisper==1.2.1
+# av 19 dropped an argument faster-whisper 1.2.1 passes: every word timing failed
+# on 2027-01-01 and both videos fell through to paid ElevenLabs.
+av==18.1.1
 edge-tts==7.4.2
 pillow==12.3.0

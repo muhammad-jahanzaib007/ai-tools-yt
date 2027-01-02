@@ -220,7 +220,8 @@ jobs:
       # which is the right outcome for a broken render.
       - name: Render video (re-render until the frame is populated)
         env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          # No ELEVENLABS_API_KEY: the owner ruled it out on cost (2026-08-08), and a
+          # silent fallback spent credit on 2027-01-01.
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           VOICE_ID: ${{ vars.VOICE_ID }}
           ELEVEN_MODEL: ${{ vars.ELEVEN_MODEL }}
