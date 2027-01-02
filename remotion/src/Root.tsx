@@ -1,5 +1,5 @@
 import "./index.css";
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { Still, CalculateMetadataFunction, Composition } from "remotion";
 import { BattleVideo } from "./battle/BattleVideo";
 import { BattleProps, FPS, battleDuration, totalFrames } from "./battle/types";
 import { ComicProps, ComicVideo, totalComicFrames } from "./comic/ComicVideo";
@@ -11,6 +11,7 @@ import { InsightProps } from "./insight/types";
 import { TrueSize, TRUE_SIZE_FRAMES } from "./scale/TrueSize";
 import { LightRace, LIGHT_RACE_FRAMES } from "./scale/LightRace";
 import { Story, StoryProps, sampleStory } from "./scale/Story";
+import { ScaleAvatar, ScaleCover } from "./brand/ScaleBrand";
 import ukAustralia from "./scale/data/uk-australia.json";
 import { ChannelBanner } from "./banner/ChannelBanner";
 
@@ -204,6 +205,8 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={sampleInsight}
         calculateMetadata={insightMetadata}
       />
+      <Still id="ScaleAvatar" component={ScaleAvatar} width={1024} height={1024} />
+      <Still id="ScaleCover" component={ScaleCover} width={2560} height={1440} />
       <Composition id="Story" component={Story} durationInFrames={300} fps={FPS} width={1080} height={1920} defaultProps={sampleStory}
         calculateMetadata={({ props }: { props: StoryProps }) => ({ durationInFrames: props.frames })} />
       <Composition id="TrueSize" component={TrueSize} durationInFrames={TRUE_SIZE_FRAMES} fps={FPS} width={1080} height={1920}
