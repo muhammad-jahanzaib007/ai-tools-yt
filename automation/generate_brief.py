@@ -946,7 +946,7 @@ def _trend_lines(limit=12):
         return (
             "\nFor market signal, these videos in the niche performed best over "
             f"the last 30 days (as of {data.get('generated', 'recently')}). Use them "
-            "to infer which tools and angles viewers currently care about; do NOT "
+            "to infer which subjects and angles viewers currently care about; do NOT "
             "copy titles:\n" + "\n".join(rows) + "\n"
         )
     except Exception as e:

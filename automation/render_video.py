@@ -119,11 +119,20 @@ _gem_voice = VOICE_ROSTER[0][0]
 _gem_style = VOICE_ROSTER[0][1]
 
 
-def select_gemini_voice(slug):
+# The insight format gets its own calm presenter. The GEMINI_VOICE=Puck repo var
+# was pinned for the retired battle format and dragged its "excited sports
+# commentator" prompt onto every mind/body video until 2026-12-28.
+INSIGHT_VOICE = ("Sulafat", "Say this warmly and calmly in a British accent, like telling a "
+                            "friend something interesting, with natural pauses: ")
+
+
+def select_gemini_voice(slug, fmt=None):
     """Pick this video's presenter: seeded by slug so retries of the same
     video keep the same voice while different videos rotate."""
     global _gem_voice, _gem_style
-    if GEMINI_VOICE:
+    if fmt == "insight":
+        _gem_voice, _gem_style = INSIGHT_VOICE
+    elif GEMINI_VOICE:
         _gem_voice = GEMINI_VOICE
         _gem_style = GEMINI_STYLE or VOICE_ROSTER[0][1]
     else:
@@ -1694,7 +1703,7 @@ def main():
     brief = pick_brief()
     slug = brief["slug"]
     segs = brief["narration"]
-    select_gemini_voice(slug)
+    select_gemini_voice(slug, brief.get("format"))
     print(f"Rendering: {brief['title']}  ({len(segs)} segments)")
 
     scene_render = None

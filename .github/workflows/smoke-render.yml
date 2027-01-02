@@ -14,6 +14,7 @@ name: Smoke render (audio gate)
 on:
   push:
     paths:
+      - "requirements.txt"
       - "automation/render_video.py"
       - "automation/audio_qa.py"
       - "automation/generate_brief.py"

@@ -31,14 +31,15 @@ OUT = ROOT / "automation" / "trends.json"
 KEY = os.environ.get("YT_API_KEY")
 API = "https://www.googleapis.com/youtube/v3"
 
+# Mind/body niche. Until 2026-12-28 these were still the retired AI-tools
+# queries, so the psychology topic prompt was being fed ChatGPT memes.
 QUERIES = [
-    "AI tools comparison",
-    "ChatGPT vs",
-    "AI writer vs",
-    "AI voice generator comparison",
-    "AI video editor vs",
-    "best AI tool 2026",
-    "I tested AI",
+    "psychology facts shorts",
+    "body language psychology",
+    "why does your body do this",
+    "optical illusion explained shorts",
+    "how your brain tricks you",
+    "human behaviour explained",
 ]
 
 
@@ -94,12 +95,14 @@ def main():
                 "videoId": v["id"],
             })
 
-    # Keep only clearly AI-related titles; search matches loosely otherwise
-    # (e.g. generic "I tested ..." videos in any language).
-    ai_re = re.compile(
-        r"\b(ai|a\.i\.|gpt|chatgpt|gemini|claude|copilot|midjourney|llm|"
-        r"artificial intelligence)\b", re.I)
-    items = [it for it in items if ai_re.search(it["title"])]
+    # Keep on-niche titles only; search matches loosely otherwise. (Until
+    # 2026-12-28 this kept AI titles, a leftover from the retired niche.)
+    niche_re = re.compile(
+        r"\b(psycholog\w*|brains?|body|bodies|minds?|eyes?|illusions?|behaviou?rs?|"
+        r"memory|senses?|sleep|dreams?|emotions?|humans?|people)\b", re.I)
+    off_re = re.compile(r"\b(ai|chatgpt|gpt|gemini|workout|weight ?loss|belly)\b", re.I)
+    items = [it for it in items
+             if niche_re.search(it["title"]) and not off_re.search(it["title"])]
 
     items.sort(key=lambda x: x["viewsPerDay"], reverse=True)
     top = items[:25]
