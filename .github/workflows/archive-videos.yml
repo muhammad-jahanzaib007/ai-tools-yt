@@ -1,0 +1,32 @@
+name: Archive old videos (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [list, archive, restore]
+        default: list
+      limit:
+        description: Most videos to change in one run (50 API units each)
+        default: "60"
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q google-api-python-client==2.198.0 google-auth==2.55.1
+      - run: python automation/archive_videos.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
+          LIMIT: ${{ inputs.limit }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - if: inputs.mode == 'list'
+        uses: actions/upload-artifact@v4
+        with: {name: archive-list, path: archive-list.json}

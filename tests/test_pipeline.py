@@ -904,3 +904,29 @@ def test_insight_never_uses_the_sports_commentator_voice(monkeypatch):
     rv.select_gemini_voice("any-slug", "insight")
     assert rv._gem_voice == rv.INSIGHT_VOICE[0]
     assert "sports" not in rv._gem_style
+
+
+def test_archive_only_touches_listed_videos_and_restores_original_privacy():
+    from unittest.mock import MagicMock
+    import archive_videos
+    state = {"a": "public", "b": "unlisted", "new": "public"}
+    yt = MagicMock()
+
+    def _list(part, id, maxResults):
+        items = [{"id": i, "status": {"privacyStatus": state[i], "embeddable": True, "uploadStatus": "processed"}}
+                 for i in id.split(",")]
+        return MagicMock(execute=lambda: {"items": items})
+
+    def _update(part, body):
+        assert body["status"]["embeddable"] is True and "uploadStatus" not in body["status"]
+        state[body["id"]] = body["status"]["privacyStatus"]
+        return MagicMock()
+
+    yt.videos().list.side_effect = _list
+    yt.videos().update.side_effect = _update
+    rows = [{"id": "a", "privacy": "public"}, {"id": "b", "privacy": "unlisted"}]
+    assert archive_videos.change(yt, rows, "archive", 1) == (1, 1)
+    assert archive_videos.change(yt, rows, "archive", 60) == (1, 0)
+    assert state == {"a": "private", "b": "private", "new": "public"}
+    archive_videos.change(yt, rows, "restore", 60)
+    assert state == {"a": "public", "b": "unlisted", "new": "public"}
