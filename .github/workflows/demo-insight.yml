@@ -1,6 +1,10 @@
 name: Demo insight videos (preview only, no publish)
 on:
   workflow_dispatch:
+    inputs:
+      stories:
+        description: JSON list of scale_stories to render
+        default: '["uk-sizes", "light-speed"]'
 permissions:
   contents: read
 jobs:
@@ -10,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [uk-sizes, light-speed]
+        story: ${{ fromJSON(inputs.stories) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
