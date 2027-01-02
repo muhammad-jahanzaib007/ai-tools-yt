@@ -16,7 +16,14 @@ def say(text):
         if best is None or off < best[0]: best = (off, x, wps)
         if 1.7 <= wps <= 3.9: break
     print(f"  {len(best[1])/model.sr:.2f}s {best[2]:.2f}wps {text}", flush=True)
-    return best[1] / np.abs(best[1]).max() * 0.85
+    return slow(best[1] / np.abs(best[1]).max() * 0.85, best[2])
+def slow(x, wps, target=2.9, floor=0.78):
+    """Chatterbox reads at 3.5 to 4.4 wps; bring it to a calm pace, same pitch."""
+    k = max(floor, min(1.0, target / wps))
+    if k > 0.98: return x
+    sf.write("s.wav", x, model.sr)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "s.wav", "-af", f"atempo={k:.3f}", "s2.wav"], check=True)
+    return sf.read("s2.wav")[0]
 clips, caps, chapters, fx, t = [], [], [], [], 0.15
 def line(text, gap):
     global t
@@ -46,6 +53,7 @@ for k, (at, kind) in enumerate(fx):
     elif kind == "chime": [put(eff, at, tone(h, 0.8, 0.07)) for h in (523, 659, 784)]
     else:
         w = np.convolve(rng.standard_normal(int(SR * 0.4)), np.ones(12) / 12, "same"); put(eff, at, 0.12 * w * np.hanning(len(w)))
+sf.write("voice.wav", voice, SR)
 sf.write("mix.wav", np.clip(voice + eff, -1, 1), SR)
 subprocess.run(["npx", "remotion", "render", "src/index.ts", "Story", "../silent.mp4", "--props=../props.json", "--log=error"], cwd="remotion", check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "silent.mp4", "-i", "mix.wav", "-stream_loop", "-1", "-i", music, "-filter_complex",

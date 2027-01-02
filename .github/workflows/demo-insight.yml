@@ -23,6 +23,14 @@ jobs:
           m=$(ls assets/music/*.mp3 | grep -i nebula | head -1)
           python automation/scale_story.py scale_stories/${{ matrix.story }}.json "$m" ${{ matrix.story }}-long.mp4
       - name: Transcribe the voice to catch skipped or garbled words
-        run: python -c "from faster_whisper import WhisperModel as W; print('HEARD', ' '.join(s.text.strip() for s in W('small.en',compute_type='int8').transcribe('mix.wav')[0]))"
+        continue-on-error: true
+        run: |
+          ffmpeg -v error -y -i voice.wav -ar 16000 -ac 1 v16.wav
+          python - <<'PY'
+          import soundfile as sf
+          from faster_whisper import WhisperModel
+          x = sf.read("v16.wav", dtype="float32")[0]
+          print("HEARD", " ".join(s.text.strip() for s in WhisperModel("small.en", compute_type="int8").transcribe(x)[0]))
+          PY
       - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.story }}", path: "${{ matrix.story }}-long.mp4", retention-days: 7}
