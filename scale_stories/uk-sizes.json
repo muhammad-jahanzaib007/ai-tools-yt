@@ -1,6 +1,62 @@
-{"kind":"map","chapters":[
- {"map":"france","title":["How many UKs","fit inside France?"],"lines":["How many U Ks could you fit inside Russia? Make your guess now, and we'll build up to it.","Start with France. On a map, it looks about the same size as the U K."],"reveal":"It's more than twice as big."},
- {"map":"greenland","title":["How many UKs","fit in Greenland?"],"lines":["Now Greenland. On most maps, it looks almost as big as Africa.","That's an illusion. Flat maps stretch everything near the poles."],"reveal":"Its real size? About nine U Ks."},
- {"map":"australia","title":["How many UKs","fit in Australia?"],"lines":["Australia is where it gets silly. Watch how long this takes to fill."],"reveal":"Almost thirty two. And most of it is nearly empty."},
- {"map":"russia","title":["How many UKs","fit inside Russia?"],"lines":["And finally, Russia. It's so wide that it covers eleven time zones.","So, what was your guess?"],"reveal":"Nearly sixty eight U Ks, in a single country."}],
- "outro":"Which country should we measure next? Tell me in the comments, and subscribe for more."}
+{
+ "kind": "map",
+ "chapters": [
+  {
+   "map": "russia",
+   "title": [
+    "How many UKs",
+    "fit inside Russia?"
+   ],
+   "lines": [
+    "How many U Ks could you fit inside Russia? Make your guess now, and we'll build up to it."
+   ]
+  },
+  {
+   "map": "france",
+   "title": [
+    "How many UKs",
+    "fit inside France?"
+   ],
+   "lines": [
+    "Start with France. On a map, it looks about the same size as the U K."
+   ],
+   "reveal": "It's more than twice as big."
+  },
+  {
+   "map": "greenland",
+   "title": [
+    "How many UKs",
+    "fit in Greenland?"
+   ],
+   "lines": [
+    "Now Greenland. On most maps, it looks almost as big as Africa.",
+    "That's an illusion. Flat maps stretch everything near the poles."
+   ],
+   "reveal": "Its real size? About nine U Ks."
+  },
+  {
+   "map": "australia",
+   "title": [
+    "How many UKs",
+    "fit in Australia?"
+   ],
+   "lines": [
+    "Australia is where it gets silly. Watch how long this takes to fill."
+   ],
+   "reveal": "Almost thirty two. And most of it is nearly empty."
+  },
+  {
+   "map": "russia",
+   "title": [
+    "How many UKs",
+    "fit inside Russia?"
+   ],
+   "lines": [
+    "And finally, Russia. It's so wide that it covers eleven time zones.",
+    "So, what was your guess?"
+   ],
+   "reveal": "Nearly sixty eight U Ks, in a single country."
+  }
+ ],
+ "outro": "Which country should we measure next? Tell me in the comments, and subscribe for more."
+}

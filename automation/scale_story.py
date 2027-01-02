@@ -33,8 +33,10 @@ for i, c in enumerate(story["chapters"]):
     start = 0 if i == 0 else t
     if i: t += 0.35; fx.append((start, "whoosh"))
     for l in c["lines"]: line(l, 0.3)
-    t += 0.45; reveal = t; fx.append((reveal, "chime")); line(c["reveal"], 0.75)
-    if c.get("map"):
+    if c.get("reveal"):
+        t += 0.45; reveal = t; fx.append((reveal, "chime")); line(c["reveal"], 0.75)
+    else: reveal = start + 9999          # teaser: one copy lands, the answer waits
+    if c.get("map") and c.get("reveal"):
         n = len(json.load(open(f"remotion/src/scale/data/uk-{c['map']}.json"))["seeds"]); d0, d1 = 24 / FPS, reveal - start - 16 / FPS
         fx += [(start + d0 + (d1 - d0) * ((k / max(1, n - 1)) ** 1.6) + 14 / FPS, "pop") for k in range(n)]
     chapters.append({"from": round(start * FPS), "to": 0, "reveal": round(reveal * FPS), "title": c["title"], **{k: c[k] for k in ("map", "trip") if k in c}})

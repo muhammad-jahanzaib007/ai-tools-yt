@@ -24,9 +24,9 @@ export const TrueSize: React.FC<TrueSizeProps> = ({ a, b, ratio, step, seeds, ce
   const n = seeds.length;
   const bw = b.box[2] - b.box[0];
   const bh = b.box[3] - b.box[1];
-  const s = Math.min(980 / bw, 900 / bh);
+  const s = Math.min(980 / bw, 680 / bh);
   const ox = 540 - ((b.box[0] + b.box[2]) / 2) * s;
-  const oy = 890 - ((b.box[1] + b.box[3]) / 2) * s;
+  const oy = 775 - ((b.box[1] + b.box[3]) / 2) * s;
   // Drops accelerate: slow enough to read the first few, then a rush.
   const at = (i: number) =>
     DROP_FROM + (DROP_TO - DROP_FROM) * Easing.in(Easing.poly(1.6))(n > 1 ? i / (n - 1) : 0);
@@ -35,6 +35,9 @@ export const TrueSize: React.FC<TrueSizeProps> = ({ a, b, ratio, step, seeds, ce
   const count = done ? ratio.toFixed(1) : String(Math.min(landed, Math.floor(ratio)));
   const pop = spring({ frame: f - (at(n - 1) + 14), fps, config: { damping: 9 } });
   const start = { x: 540, y: 1440 };
+  // The waiting copy is capped so a near-equal country cannot cover the captions;
+  // each copy grows to true scale in flight, so what lands is always to scale.
+  const rest = Math.min(s, 250 / (a.box[3] - a.box[1]));
   const ac = { x: (a.box[0] + a.box[2]) / 2, y: (a.box[1] + a.box[3]) / 2 };
 
   return (
@@ -64,11 +67,11 @@ export const TrueSize: React.FC<TrueSizeProps> = ({ a, b, ratio, step, seeds, ce
           const py = start.y + (oy + y * s - start.y) * t - Math.sin(Math.PI * t) * 90;
           return (
             <path key={i} d={a.d} opacity={fade} fill={PALETTE[(i * 3) % PALETTE.length]} stroke="#fff" strokeWidth={4 / s}
-              transform={`translate(${px} ${py}) scale(${s}) translate(${-ac.x} ${-ac.y})`} />
+              transform={`translate(${px} ${py}) scale(${rest + (s - rest) * t}) translate(${-ac.x} ${-ac.y})`} />
           );
         })}
-        <path d={a.d} fill="#ff5d5d" stroke="#fff" strokeWidth={4 / s}
-          transform={`translate(${start.x} ${start.y}) scale(${s * (1 + 0.05 * Math.sin(f / 6))}) translate(${-ac.x} ${-ac.y})`} />
+        <path d={a.d} fill="#ff5d5d" stroke="#fff" strokeWidth={4 / rest}
+          transform={`translate(${start.x} ${start.y}) scale(${rest * (1 + 0.05 * Math.sin(f / 6))}) translate(${-ac.x} ${-ac.y})`} />
       </svg>
       <div style={{ position: "absolute", top: 1330, left: 70, color: "#fff", fontSize: 150 + 40 * (done ? pop : 0), lineHeight: 1 }}>{count}</div>
       <div style={{ position: "absolute", top: 1530, left: 74, color: "#a9c6d6", fontSize: 38 }}>by land area</div>
